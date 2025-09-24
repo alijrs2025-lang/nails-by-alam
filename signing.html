@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up</title>
+  <style>
+    /* Basic reset */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f7f9fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .signup-container {
+      background: white;
+      padding: 30px 35px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      width: 360px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      color: #222;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 18px;
+      border: 1.8px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="tel"]:focus,
+    input[type="password"]:focus {
+      border-color: #3b82f6;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px 0;
+      border: none;
+      border-radius: 8px;
+      background-color: #3b82f6;
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      letter-spacing: 0.8px;
+    }
+
+    button:hover {
+      background-color: #2563eb;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-weight: 600;
+      font-size: 16px;
+      color: green;
+    }
+
+    .error {
+      color: #dc2626;
+    }
+  </style>
+  <!-- Firebase SDKs -->
+
+</head>
+<body>
+
+  <div class="signup-container">
+    <h2>Create Your Account</h2>
+    <form id="signupForm" novalidate>
+      <input type="text" id="name" name="name" placeholder="First Name" required autocomplete="given-name" />
+      <input type="text" id="lastname" name="lastname" placeholder="Last Name" required autocomplete="family-name" />
+      <input
+        type="tel"
+        id="phone"
+        name="phone"
+        placeholder="Phone Number"
+        pattern="^\+?[0-9]{10,15}$"
+        title="Please enter a valid phone number (10-15 digits, optional leading +)"
+        required
+        autocomplete="tel"
+      />
+     
+      <button type="submit">Sign Up</button>
+    </form>
+    <div id="msg" class="message"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('signupForm');
+    const msg = document.getElementById('msg');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Clear previous messages
+      msg.textContent = '';
+      msg.classList.remove('error');
+      msg.classList.remove('success');
+
+      // Get values and trim spaces
+      const name = form.name.value.trim();
+      const lastname = form.lastname.value.trim();
+      const phone = form.phone.value.trim();
+      const username = form.username.value.trim();
+      const password = form.password.value.trim();
+
+      // Basic validation
+      if (!name || !lastname || !phone || !username || !password) {
+        msg.textContent = 'Please fill in all the fields.';
+        msg.classList.add('error');
+        return;
+      }
+
+      // Validate phone with regex pattern
+      const phonePattern = /^\+?[0-9]{10,15}$/;
+      if (!phonePattern.test(phone)) {
+        msg.textContent = 'Please enter a valid phone number (10-15 digits, optional leading +).';
+        msg.classList.add('error');
+        return;
+      }
+
+      // Validate password length
+      if (password.length < 6) {
+        msg.textContent = 'Password must be at least 6 characters long.';
+        msg.classList.add('error');
+        return;
+      }
+
+      // Save data to localStorage (for demo only — not secure)
+      const userData = { name, lastname, phone, username, password };
+      localStorage.setItem('userData', JSON.stringify(userData));
+
+      // Show success message
+      msg.textContent = `Welcome, ${name} ${lastname}! Your account has been created.`;
+      msg.classList.remove('error');
+      msg.classList.add('success');
+
+      // Reset form
+      form.reset();
+    });
+  </script>
+
+ 
+
+
+</body>
+</html>

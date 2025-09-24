@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nails by Alam - Book Appointment</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" 
+    integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous" />
+  <style>
+    body {
+      background-color: blanchedalmond;
+    }
+    .form-container {
+      background-color: #ffffff;
+      padding: 30px 40px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      width: 100%;
+      max-width: 450px;
+      margin: 50px auto;
+    }
+    h1 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #555;
+      font-weight: bold;
+    }
+    input[type="text"],
+    input[type="time"],
+    select {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-sizing: border-box;
+      font-size: 16px;
+    }
+    select {
+      appearance: none;
+      background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007BFF%22%20d%3D%22M287%2069.9L146.4%20210.6%205.8%2069.9%203.4%2067.5l-1.3%202.3-1.1%201.9L287%2069.9z%22%2F%3E%3C%2Fsvg%3E');
+      background-repeat: no-repeat;
+      background-position: right 15px center;
+      background-size: 10px;
+    }
+    button[type="submit"] {
+      width: 100%;
+      background-color: #007bff;
+      color: white;
+      padding: 15px;
+      border: none;
+      border-radius: 5px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button[type="submit"]:hover {
+      background-color: #0056b3;
+    }
+
+    
+      .my-login {
+        display: inline-block;
+        margin-right: -20px;
+        padding: 10px 20px;
+        background-color: #007BFF; /* Blue color */
+        color: white;
+        font-weight: bold;
+        text-decoration: none;
+        border-radius: 30px;
+        box-shadow: 0 4px 8px rgba(0, 123, 255, 0.3);
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+        cursor: pointer;
+        user-select: none;
+        border: none;
+      }
+   
+  </style>
+
+  <!-- Firebase JS SDK -->
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+</head>
+<body>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand" href="https://www.instagram.com/nails_by_alam/" target="_blank">Nails By Alam</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="#">Contact Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">Facebook</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" target="_blank">Book Appointment</a>
+            </li>
+          </ul>
+           <a href="http://127.0.0.1:5500/signing.html" target="_blank" class="my-login">sign in</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="form-container">
+    <h1>Book Your Appointment</h1>
+    <form id="bookingForm" method="post">
+      <label for="fname">First Name</label>
+      <input type="text" id="fname" name="fname" placeholder="Your first name.." required />
+
+      <label for="lname">Last Name</label>
+      <input type="text" id="lname" name="lname" placeholder="Your last name.." required />
+
+      <label for="phone">Your Number</label>
+      <input type="text" id="phone" name="phone" placeholder="Your Number.." required />
+
+      <label for="month">Select Month</label>
+      <select id="month" name="month" required>
+        <option value="">--Month--</option>
+        <option value="1">January</option>
+        <option value="2">February</option>
+        <option value="3">March</option>
+        <option value="4">April</option>
+        <option value="5">May</option>
+        <option value="6">June</option>
+        <option value="7">July</option>
+        <option value="8">August</option>
+        <option value="9">September</option>
+        <option value="10">October</option>
+        <option value="11">November</option>
+        <option value="12">December</option>
+      </select>
+
+      <label for="day">Select Day</label>
+      <select id="day" name="day" required>
+        <option value="">--Day--</option>
+      </select>
+
+      <label for="weekday">Day of the Week</label>
+      <input type="text" id="weekday" name="weekday" readonly placeholder="Day will appear here" />
+
+      <label for="appointmentTime">Select Time</label>
+      <input type="time" id="appointmentTime" name="appointmentTime" required />
+
+      <button type="submit">Confirm Appointment</button>
+    </form>
+  </div>
+
+  <footer style="background-color: black; color: whitesmoke; padding: 40px 20px; text-align: center;">
+    <h1>Nails by Alam</h1>
+    <p>Elegant nails for a confident you.</p>
+    <p>Contact us: info@nailsbyalam.com | (+91) 1234567890</p>
+    <p>&copy; 2025 Nails by Alam. All Rights Reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const monthSelect = document.getElementById('month');
+    const daySelect = document.getElementById('day');
+    const weekdayInput = document.getElementById('weekday');
+
+    function updateDays() {
+      const month = parseInt(monthSelect.value);
+      if (!month) {
+        daySelect.innerHTML = '<option value="">--Day--</option>';
+        weekdayInput.value = '';
+        return;
+      }
+      // Days per month - ignoring leap years for now
+      const daysInMonth = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      const days = daysInMonth[month - 1];
+
+      daySelect.innerHTML = '<option value="">--Day--</option>';
+      for (let i = 1; i <= days; i++) {
+        const option = document.createElement('option');
+        option.value = i;
+        option.textContent = i;
+        daySelect.appendChild(option);
+      }
+      weekdayInput.value = '';
+    }
+
+    function updateWeekday() {
+      const month = parseInt(monthSelect.value);
+      const day = parseInt(daySelect.value);
+      if (!month || !day) {
+        weekdayInput.value = '';
+        return;
+      }
+      const date = new Date(2024, month - 1, day); // fixed year 2024
+      const daysOfWeek = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      weekdayInput.value = daysOfWeek[date.getDay()];
+    }
+
+    monthSelect.addEventListener('change', () => {
+      updateDays();
+      updateWeekday();
+    });
+    daySelect.addEventListener('change', updateWeekday);
+
+    // Firebase config (keep your config here exactly)
+    const firebaseConfig = {
+      apiKey: "AIzaSyDu8ZbelVqzFgNlQ6TSFokVWC-azV5ih5A",
+      authDomain: "nails-by-alam.firebaseapp.com",
+      databaseURL: "https://nails-by-alam-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "nails-by-alam",
+      storageBucket: "nails-by-alam.firebasestorage.app",
+      messagingSenderId: "563158849842",
+      appId: "1:563158849842:web:dc98b8013af33e44639f2b",
+      measurementId: "G-KL9W1HZ6TF"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const data = {
+        fname: document.getElementById('fname').value.trim(),
+        lname: document.getElementById('lname').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        month: document.getElementById('month').value,
+        day: document.getElementById('day').value,
+        weekday: document.getElementById('weekday').value,
+        appointmentTime: document.getElementById('appointmentTime').value,
+        timestamp: new Date().toISOString()
+      };
+
+      database.ref('appointments').push(data)
+        .then(() => {
+          alert('Appointment booked successfully!');
+          this.reset();
+          weekdayInput.value = '';
+          daySelect.innerHTML = '<option value="">--Day--</option>';
+        })
+        .catch(error => {
+          alert('Error booking appointment: ' + error.message);
+        });
+    });
+  </script>
+</body>
+</html>
